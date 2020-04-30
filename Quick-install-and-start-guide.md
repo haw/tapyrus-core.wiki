@@ -90,7 +90,7 @@ $ sudo snap logs -n=20 tapyrus-core.service
 
 Snap has a few different channel named `stable`, `candidate`, `beta`, and `edge`. See [the official snap document](https://snapcraft.io/docs/channels) to know the meaning.
 
-The `edge` channel is for users wanting to closely track development. It is always built from the latest head of [chaintope/tapyrus-core](https://github.com/chaintope/tapyrus-core). In other words, you can test the latest tapyrus-core head easily using snap.
+The `edge` channel is for users wanting to closely track development. It is always built from the latest head of [chaintope/tapyrus-core](https://github.com/chaintope/tapyrus-core) master branch. In other words, you can test the latest tapyrus-core head easily using snap.
 
 To update the tapyrus-core to the latest head, perform the following command.
 
