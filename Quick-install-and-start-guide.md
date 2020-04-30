@@ -33,7 +33,7 @@ Error: ReadGenesisBlock: unable to read genesis file "/home/ubuntu/snap/tapyrus-
 
 ## Run as a service 
 
-tapyrus-core daemon installed by snap is to be run under root privilege so far. The data directory should be `/root/snap/common/.tapyrus`. Please make sure that the files like `tapyrus.conf should be put in the directory before starting tapyrus-core service.
+tapyrus-core daemon installed by snap is to be run under root privilege so far. The data directory should be `/root/snap/common/.tapyrus`. Please make sure that the files like `tapyrus.conf` should be put in the directory before starting tapyrus-core service.
 
 
 ### See the service state 
