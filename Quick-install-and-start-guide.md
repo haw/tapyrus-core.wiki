@@ -2,13 +2,17 @@
 
 The official packages are available on [Snap Store](https://snapcraft.io/store). This guide assumes you're using Ubuntu, however [snap is also available on other distributions](https://en.wikipedia.org/wiki/Snappy_(package_manager)). It should work on other distributions.
 
+## Disclaimer
+
+This guide doesn't mention how to configure tapyrus-core. See other documents to configure the tapyrus-core.
+
 ## Install
 
 ```
 $ sudo snap install tapyrus-core
 ```
 
-To see the version installed:
+To see the version installed, perform the `snap list` command.
 
 ```
 $ snap list tapyrus-core
@@ -16,7 +20,7 @@ Name          Version     Rev  Tracking       Publisher  Notes
 tapyrus-core  v0.4.0-rc1  22   latest/stable  chaintope  -
 ```
 
-## Run 
+## Run in foreground
 
 The default data directory of tapyrus-core is `$HOME/snap/common/.tapyrus` however it doesn't exist at first.
 
@@ -30,10 +34,17 @@ Error: ReadGenesisBlock: unable to read genesis file "/home/ubuntu/snap/tapyrus-
 
 `$HOME/snap/common/.tapyrus` is the directory where to put `tapyrus.conf` and genesis block file et cetra.
 
+After you configured tapyrus-core, here we go.
+
+```
+$ tapyrus-core.daemon
+```
+
+Also `tapyrus-cli` is available as `tapyrus-core.cli`.
 
 ## Run as a service 
 
-tapyrus-core daemon installed by snap is to be run under root privilege so far. The data directory should be `/root/snap/common/.tapyrus`. Please make sure that the files like `tapyrus.conf` should be put in the directory before starting tapyrus-core service.
+tapyrus-core daemon installed by snap is to be run under root privilege so far. The data directory should be `/root/snap/common/.tapyrus`. Please make sure that the files like `tapyrus.conf` should be put in the directory before starting the tapyrus-core service.
 
 
 ### See the service state 
@@ -79,10 +90,9 @@ $ sudo snap logs -n=20 tapyrus-core.service
 
 Snap has a few different channel named `stable`, `candidate`, `beta`, and `edge`. See [the official snap document](https://snapcraft.io/docs/channels) to know the meaning.
 
-The `edge` channel is for users wanting to closely track development. It is always built from the latest head of [chaintope/tapyrus-core](https://github.com/chaintope/tapyrus-core).
+The `edge` channel is for users wanting to closely track development. It is always built from the latest head of [chaintope/tapyrus-core](https://github.com/chaintope/tapyrus-core). In other words, you can test the latest tapyrus-core head easily using snap.
 
-
-To update tapyrus-core to the latest head, perform the following command.
+To update the tapyrus-core to the latest head, perform the following command.
 
 ```
 $ sudo snap refresh --channel=edge tapyrus-core
